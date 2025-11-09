@@ -1,0 +1,16 @@
+node_modules/
+src/
+tests/
+examples/
+*.ts
+!*.d.ts
+tsconfig.json
+tsconfig.build.json
+.git
+.github
+.eslintrc.json
+.prettierrc
+jest.config.js
+codegen.yml
+*.test.ts
+*.spec.ts

@@ -36,11 +36,19 @@ export class Web3Client {
     
     if (signerOrKey) {
       if (typeof signerOrKey === 'string') {
-        // Private key string - create a new Wallet
+        // Private key string - create a new Wallet and connect to provider
         this.signer = new ethers.Wallet(signerOrKey, this.provider);
       } else {
-        // Already a Wallet or Signer - connect to provider
-        this.signer = signerOrKey.connect ? signerOrKey.connect(this.provider) : signerOrKey;
+        // Already a Wallet or Signer
+        // Check if it's a Wallet (has privateKey property) and can be connected
+        if ('privateKey' in signerOrKey && typeof signerOrKey.connect === 'function') {
+          // It's a Wallet - we can safely connect it
+          this.signer = signerOrKey.connect(this.provider);
+        } else {
+          // It's a generic Signer (like JsonRpcSigner from MetaMask)
+          // These are already connected to their provider, so use as-is
+          this.signer = signerOrKey;
+        }
       }
     }
 

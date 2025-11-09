@@ -5,7 +5,35 @@
 import { GraphQLClient } from 'graphql-request';
 import type { AgentSummary, SearchParams } from '../models/interfaces.js';
 import { normalizeAddress } from '../utils/validation.js';
-import type { Agent, AgentRegistrationFile } from '../models/generated/subgraph-types.js';
+
+// Minimal types for subgraph data
+type Agent = {
+  id: string;
+  chainId: string;
+  agentId: string;
+  owner: string;
+  operators: string[];
+  agentURI: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type AgentRegistrationFile = {
+  name?: string;
+  image?: string;
+  description?: string;
+  ens?: string;
+  did?: string;
+  agentWallet?: string;
+  supportedTrusts?: string[];
+  a2aSkills?: string[];
+  mcpTools?: string[];
+  mcpPrompts?: string[];
+  mcpResources?: string[];
+  active?: boolean;
+  x402support?: boolean;
+  [key: string]: unknown;
+};
 
 export interface SubgraphQueryOptions {
   where?: Record<string, unknown>;
